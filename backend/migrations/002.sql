@@ -1,0 +1,11 @@
+ALTER TABLE product_variants ALTER COLUMN product_id SET NOT NULL;
+ALTER TABLE product_variants ALTER COLUMN pack_id SET NOT NULL;
+ALTER TABLE inventory ALTER COLUMN stock SET NOT NULL;
+ALTER TABLE products ALTER COLUMN capacity SET NOT NULL;
+ALTER TABLE products ALTER COLUMN slug SET NOT NULL;
+ALTER TABLE pack_sizes ALTER COLUMN units SET NOT NULL;
+ALTER TABLE shipments ALTER COLUMN order_id SET NOT NULL;
+CREATE INDEX inventory_expiry ON inventory_batches(expiry);
+CREATE INDEX product_gallery ON product_images(product_id);
+CREATE INDEX reviews_product ON reviews(product_id) WHERE approved;
+INSERT INTO website_settings(key,value) VALUES ('heroImage','/cup.webp'),('announcement','Sip It. Enjoy It. Eat It.'),('claimsApproved','no') ON CONFLICT DO NOTHING;

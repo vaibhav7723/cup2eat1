@@ -1,0 +1,10 @@
+.local
+.env*
+.venv
+.git
+node_modules
+.next
+__pycache__
+.inbox
+*.tsbuildinfo
+.pytest_cache

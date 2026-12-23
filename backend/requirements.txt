@@ -1,0 +1,11 @@
+fastapi>=0.120,<1
+uvicorn>=0.37,<1
+psycopg[binary]>=3.3,<4
+argon2-cffi
+httpx
+python-multipart
+email-validator
+pytest
+fpdf2
+cloudinary
+itsdangerous
