@@ -1,4 +1,11 @@
+const apiOrigin = (process.env.API_ORIGIN || 'http://127.0.0.1:8042').replace(/\/+$/, '')
+const standalone = Boolean(
+  process.env.VERCEL &&
+  ['localhost', '127.0.0.1', '[::1]'].includes(new URL(apiOrigin).hostname) &&
+  process.env.DEMO_MODE !== 'false',
+)
 module.exports = {
+  env: { CUP_PREVIEW: standalone ? 'yes' : 'no' },
   devIndicators: false,
   async headers() {
     return [
@@ -13,6 +20,6 @@ module.exports = {
     ]
   },
   async rewrites() {
-    return [{ source: '/api/:path*', destination: (process.env.API_ORIGIN || 'http://127.0.0.1:8042') + '/api/:path*' }]
+    return standalone ? [] : { beforeFiles: [{ source: '/api/:path*', destination: apiOrigin + '/api/:path*' }] }
   },
 }

@@ -87,3 +87,9 @@ Verify counts, order totals and media references on the restored database before
 - [ ] Configure durable secrets, HTTPS, secure cookies, SMTP, database backups, private media administration, monitoring and edge rate limits.
 - [ ] Exercise payment capture, repeat webhooks, interruptions, refund reconciliation, COD, fulfilment and tracking against provider staging accounts.
 - [ ] Test a clean production database and Docker deployment, review server logs for sensitive data, load test, run accessibility and Lighthouse audits and validate on physical Android and iOS devices.
+
+### Vercel frontend previews
+
+Vercel cannot connect to FastAPI on a developer laptop via loopback. When VERCEL is set and API_ORIGIN is missing or points to localhost, the frontend builds a labelled demo with a bundled catalogue unless DEMO_MODE=false. Guest checkout stores a simulated receipt in the current browser tab. It collects no address, submits no order and accepts no payments. Admin, account access and enquiry submission require FastAPI. Run `TEST_URL=https://your-preview-host node test-preview.cjs` to check this mode in Chrome.
+
+To connect a hosted store, deploy FastAPI with persistent PostgreSQL. Set API_ORIGIN in Vercel to the reachable HTTPS API origin without /api, set SITE_URL on both services to the exact public storefront origin, and rebuild. Set DEMO_MODE=false on both services for live operation with a dedicated production database. A configured API outage displays a retry screen and never switches a live store to simulated orders.

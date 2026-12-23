@@ -45,6 +45,7 @@ export const routes: Record<string, string> = {
 }
 export const money = (v: number) => '₹' + (v / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })
 export async function api(url: string, data?: unknown) {
+  if (process.env.CUP_PREVIEW === 'yes') return (await import('./preview')).simulate(url, data as Row) as any
   const r = await fetch(
     '/api/' + url,
     data === undefined

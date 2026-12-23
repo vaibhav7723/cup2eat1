@@ -10,6 +10,6 @@ export default async function sitemap() {
     'sustainability',
     'wholesale',
     'contact',
-    ...d.products.map((p) => 'cups/' + p.slug),
+    ...(d?.products || []).map((p) => 'cups/' + p.slug),
   ].map((path) => ({ url: origin + '/' + path }))
 }

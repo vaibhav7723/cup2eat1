@@ -15,6 +15,7 @@ export function Message({ type }: { type: string }) {
     [topic, T] = useState('Bulk ordering'),
     bulk = type === 'wholesale',
     news = type === 'newsletter'
+  if (process.env.CUP_PREVIEW === 'yes') return news ? null : <p>Enquiries are unavailable in this browser demo.</p>
   return (
     <form
       className='stack'

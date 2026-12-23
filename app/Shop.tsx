@@ -539,28 +539,37 @@ export function Checkout() {
       ) : (
         <form className='split' onSubmit={order}>
           <div className='stack'>
-            <h3>Shipping address</h3>
-            {!me.id ? (
-              <p>
-                Continue as guest or <a href='/account'>sign in</a>.
-              </p>
+            {process.env.CUP_PREVIEW === 'yes' ? (
+              <>
+                <h3>Try checkout</h3>
+                <p>This demo runs in this tab. No personal details, payment or delivery are required.</p>
+              </>
             ) : (
-              <select aria-label='Saved address' value={selected} onChange={(e) => S(+e.target.value)}>
-                <option value={-1}>New address</option>
-                {me.addresses.map((a: Row, i: number) => (
-                  <option key={a.id} value={i}>
-                    {a.data.street}
-                  </option>
-                ))}
-              </select>
+              <>
+                <h3>Shipping address</h3>
+                {!me.id ? (
+                  <p>
+                    Continue as guest or <a href='/account'>sign in</a>.
+                  </p>
+                ) : (
+                  <select aria-label='Saved address' value={selected} onChange={(e) => S(+e.target.value)}>
+                    <option value={-1}>New address</option>
+                    {me.addresses.map((a: Row, i: number) => (
+                      <option key={a.id} value={i}>
+                        {a.data.street}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                <Fields names={['Email']} values={{ Email: me.email }} />
+                <Fields key={selected} names={address} values={me.addresses?.[selected]?.data} />
+                <label>
+                  <input type='checkbox' checked={different} onChange={(e) => D(e.target.checked)} /> Different billing
+                  address
+                </label>
+                {different && <Fields names={address} prefix='bill' />}
+              </>
             )}
-            <Fields names={['Email']} values={{ Email: me.email }} />
-            <Fields key={selected} names={address} values={me.addresses?.[selected]?.data} />
-            <label>
-              <input type='checkbox' checked={different} onChange={(e) => D(e.target.checked)} /> Different billing
-              address
-            </label>
-            {different && <Fields names={address} prefix='bill' />}
             <h3>Payment</h3>
             <select name='method' required aria-label='Payment method'>
               {data.demo && <option value='Demo'>Simulated payment</option>}
@@ -586,6 +595,17 @@ export function Checkout() {
   )
 }
 export function Auth() {
+  if (process.env.CUP_PREVIEW === 'yes')
+    return (
+      <section className='section stack'>
+        <Logo />
+        <h2>Store preview</h2>
+        <p>Account and administrator access require a connected store server. You can try guest checkout here.</p>
+        <a className='btn' href='/cups'>
+          Explore cups
+        </a>
+      </section>
+    )
   const [mode, M] = useState('login'),
     [msg, S] = useState('')
   useEffect(() => {
@@ -688,9 +708,15 @@ function OrderCard({ o }: { o: Row }) {
         </p>
       )}
       <div className='actions'>
-        <a className='chip' href={'/api/invoice/' + o.token}>
-          Download invoice
-        </a>
+        {process.env.CUP_PREVIEW === 'yes' ? (
+          <button className='chip' onClick={() => window.print()}>
+            Print demo receipt
+          </button>
+        ) : (
+          <a className='chip' href={'/api/invoice/' + o.token}>
+            Download invoice
+          </a>
+        )}
         <a href={'/track?token=' + o.token}>Track</a>
         <button
           className='chip'
